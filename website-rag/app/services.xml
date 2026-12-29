@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<services version="1.0">
+  <container id="default" version="1.0">
+    <document-api/>
+    <search/>
+    <component id="bge_m3" type="hugging-face-embedder">
+      <transformer-model url="https://huggingface.co/hotchpotch/vespa-onnx-BAAI-bge-m3-only-dense/resolve/main/BAAI-bge-m3_quantized.onnx"/>
+      <tokenizer-model url="https://huggingface.co/hotchpotch/vespa-onnx-BAAI-bge-m3-only-dense/resolve/main/tokenizer.json"/>
+      <transformer-token-type-ids/>
+      <pooling-strategy>cls</pooling-strategy>
+      <normalize>true</normalize>
+    </component>
+  </container>
+  <content id="pages" version="1.0">
+    <min-redundancy>1</min-redundancy>
+    <documents>
+      <document type="page" mode="index"/>
+    </documents>
+    <nodes>
+      <node hostalias="node1" distribution-key="0"/>
+    </nodes>
+  </content>
+</services>

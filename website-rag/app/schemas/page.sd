@@ -1,0 +1,41 @@
+schema page {
+  document page {
+    field url type string {
+      indexing: summary | attribute
+    }
+    field site type string {
+      indexing: summary | attribute
+    }
+    field title type string {
+      indexing: summary | index
+      index: enable-bm25
+    }
+    field description type string {
+      indexing: summary | index
+      index: enable-bm25
+    }
+  }
+  field embedding type tensor<float>(x[1024]) {
+    indexing: input title . " " . input description | embed bge_m3 | attribute | index
+    attribute {
+      distance-metric: prenormalized-angular
+    }
+  }
+  fieldset default {
+    fields: title, description
+  }
+  rank-profile hybrid {
+    inputs {
+      query(q) tensor<float>(x[1024])
+    }
+    function keywords() {
+      expression: bm25(title) + bm25(description)
+    }
+    first-phase {
+      expression: closeness(field, embedding)
+    }
+    global-phase {
+      expression: reciprocal_rank_fusion(closeness(field, embedding), keywords)
+    }
+  }
+}
