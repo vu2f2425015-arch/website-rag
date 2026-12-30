@@ -4,6 +4,8 @@ Sage crawls a website, saves its page details in Vespa with BGE-M3 embeddings, a
 
 ![Sage website](screenshot.png)
 
+![Sage website, second view](screenshot2.png)
+
 ## Features
 - Enter a website address and crawl up to 50 of its pages
 - Hybrid search: by meaning (BGE-M3) and by keywords (BM25)
